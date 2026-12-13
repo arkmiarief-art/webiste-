@@ -53,6 +53,7 @@ footer{text-align:center;font-size:13px;border-top:1px solid #e2e8f0;margin-top:
 @keyframes pop{from{opacity:0;transform:scale(.3) translateY(60px) rotate(-10deg)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:-50% 0}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.intro-logo,.intro-name{animation:none}.intro-logo i{display:none}}
 /* product detail (shared element) */
 .card{cursor:pointer}
 .card>img:focus-visible{outline:3px solid #0b4fd6;outline-offset:-3px}
@@ -86,14 +87,12 @@ footer{text-align:center;font-size:13px;border-top:1px solid #e2e8f0;margin-top:
 <div class="intro" id="intro" aria-hidden="true"><div class="intro-bg"></div><div class="intro-logo"><img src="logo-intro.webp" alt=""><i></i></div><div class="intro-name">WallpaperLabs</div></div>
 <script>
 (function(){
-var el=document.getElementById('intro'),seen=false;
-try{seen=sessionStorage.getItem('wl-intro');sessionStorage.setItem('wl-intro','1')}catch(e){}
-if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
-var done=false;
+var el=document.getElementById('intro'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,done=false;
 function leave(){
   if(done)return;done=true;
   var logo=el.querySelector('.intro-logo'),to=document.querySelector('.brand img');
   if(!logo.animate||!to){el.remove();return}
+  if(still){el.style.pointerEvents='none';el.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=function(){el.remove()};return}
   logo.style.animation='none';
   var a=logo.getBoundingClientRect(),b=to.getBoundingClientRect(),o={duration:700,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'};
   el.style.pointerEvents='none';
