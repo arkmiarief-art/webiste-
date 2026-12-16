@@ -2,6 +2,10 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WallpaperLabs | HD & 4K Phone Wallpapers</title>
+<meta name="description" content="HD and 4K phone wallpapers for iPhone and Android. Singles $1.99, bundles from $9.99. Instant download via Whop.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WallpaperLabs: Upgrade Your Screen">
+<meta property="og:description" content="4K phone wallpapers from $1.99. Instant download.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -49,6 +53,27 @@ h2{font-size:24px;margin:48px 0 16px}
 .hint{font-size:13px;margin:-8px 0 12px}
 .price{font-size:28px;font-weight:800;margin:10px 0}
 footer{text-align:center;font-size:13px;border-top:1px solid #e2e8f0;margin-top:56px;padding:24px 16px}
+
+/* marketing */
+.perks{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-40px;position:relative}
+@media(min-width:760px){.perks{grid-template-columns:repeat(4,1fr)}}
+.perks li,.steps li,.faq details,.upsell{border:1px solid #e2e8f0;border-radius:14px;padding:14px}
+.perks li{text-align:center;font-size:13px;font-weight:700;background:var(--page)}
+.upsell{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+.bundle{position:relative}
+.tag{position:absolute;top:10px;left:10px;background:#f59e0b;color:#111;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.steps{list-style:none;display:grid;gap:12px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b4fd6;color:#fff;font-weight:800;margin-bottom:8px}
+.faq details{margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:8px;font-size:14px}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border-radius:99px;background:#0f172a;color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translateY(160%);visibility:hidden;transition:transform .3s,visibility .3s}
+.dock.show{transform:none;visibility:visible}
+@media(min-width:760px){.dock{display:none}}
+@media(prefers-reduced-motion:reduce){.dock{transition:none}}
+[data-theme=dark] .perks li,[data-theme=dark] .steps li,[data-theme=dark] .faq details,[data-theme=dark] .upsell{border-color:#262626}
+[data-theme=dark] .dock{background:#1f1f1f}
 
 /* intro */
 .intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;cursor:pointer}
@@ -119,6 +144,8 @@ addEventListener('DOMContentLoaded',function(){setTimeout(leave,2000)});
 <h1>Upgrade Your Screen.<br>Elevate Your Style.</h1>
 <p class="muted">HD and 4K phone wallpapers for iPhone and Android, in 9:16 ratio.</p>
 <a class="btn" href="#wallpapers">Browse Wallpapers</a></section>
+<ul class="perks">
+<li>&#9889; Instant download</li><li>&#128247; iPhone &amp; Android</li><li>&#128274; Checkout on Whop</li><li>&#128181; Singles only $1.99</li></ul>
 <h2 id="wallpapers">Wallpapers</h2>
 <p class="muted hint">Tap a wallpaper to see details.</p>
 <div class="grid">
@@ -147,27 +174,37 @@ addEventListener('DOMContentLoaded',function(){setTimeout(leave,2000)});
 <div class="info"><h3>Galaxy Ship</h3><p>Pixel art spaceship battle in deep space</p>
 <div class="row"><strong>$1.99</strong><a class="btn" href="https://whop.com/wallpaper-labs/galaxy-ship-wallpapers/?a=ariefkimie" target="_blank" rel="noopener">BUY</a></div></div></article>
 </div>
+<div class="upsell"><div><strong>Want more than one?</strong><p class="muted">Get a whole collection in one purchase, from $9.99.</p></div><a class="btn" href="#bundles">See Bundles</a></div>
 <h2 id="bundles">Wallpaper Bundles</h2>
 <p class="muted hint">Swipe to see all 4 bundles &rarr;</p>
 <div class="scroller">
 <article class="card bundle"><img src="https://assets-2-prod.whop.com/public/uploads/2026-12-11/fa371292-3fc0-42b6-adb1-266445608c95/image.jpeg" alt="Starter Stash wallpaper bundle" loading="lazy">
 <div class="info"><h3>Starter Stash</h3><p>An easy starter collection of phone wallpapers.</p>
 <div class="row"><strong>$9.99</strong><a class="btn" href="https://whop.com/wallpaper-labs/royal-vault-bundle/?a=ariefkimie" target="_blank" rel="noopener">BUY</a></div></div></article>
-<article class="card bundle"><img src="https://assets-2-prod.whop.com/public/uploads/2026-12-10/88901909-23db-46b9-a09d-60d9748de5a7/image.jpeg" alt="Prime Pack wallpaper bundle" loading="lazy">
+<article class="card bundle"><img src="https://assets-2-prod.whop.com/public/uploads/2026-12-10/88901909-23db-46b9-a09d-60d9748de5a7/image.jpeg" alt="Prime Pack wallpaper bundle" loading="lazy"><span class="tag">Our pick</span>
 <div class="info"><h3>Prime Pack</h3><p>A hand-picked bundle of phone wallpapers.</p>
 <div class="row"><strong>$19.99</strong><a class="btn" href="https://whop.com/wallpaper-labs/prime-pack-bundle/?a=ariefkimie" target="_blank" rel="noopener">BUY</a></div></div></article>
 <article class="card bundle"><img src="https://assets-2-prod.whop.com/public/uploads/2026-12-11/913fe633-4ad2-4f57-91f5-e5378c9f79ab/image.jpeg" alt="Royal Vault wallpaper bundle" loading="lazy">
 <div class="info"><h3>Royal Vault</h3><p>A premium wallpaper bundle in one purchase.</p>
 <div class="row"><strong>$29.99</strong><a class="btn" href="https://whop.com/wallpaper-labs/wallpaper-52/?a=ariefkimie" target="_blank" rel="noopener">BUY</a></div></div></article>
-<article class="card bundle"><img src="https://assets-2-prod.whop.com/public/uploads/2026-12-11/8fc37669-d000-4611-9da2-2d88a781de13/image.jpeg" alt="Infinity Vault wallpaper bundle" loading="lazy">
+<article class="card bundle"><img src="https://assets-2-prod.whop.com/public/uploads/2026-12-11/8fc37669-d000-4611-9da2-2d88a781de13/image.jpeg" alt="Infinity Vault wallpaper bundle" loading="lazy"><span class="tag">All-in-one</span>
 <div class="info"><h3>Infinity Vault</h3><p>The all-in-one wallpaper collection in one ZIP file.</p>
 <div class="row"><strong>$39.99</strong><a class="btn" href="https://whop.com/wallpaper-labs/infinity-vault-dd/?a=ariefkimie" target="_blank" rel="noopener">BUY</a></div></div></article>
+</div>
+<h2>How It Works</h2>
+<ol class="steps"><li><strong>Pick</strong><p class="muted">Choose a single wallpaper or a bundle.</p></li><li><strong>Pay on Whop</strong><p class="muted">Secure checkout, prices in USD.</p></li><li><strong>Download</strong><p class="muted">Save it and set it as your wallpaper.</p></li></ol>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Will it fit my phone?</summary><p class="muted">Wallpapers are made in a 9:16 ratio for iPhone and Android. On taller screens your phone may crop the edges slightly.</p></details>
+<details><summary>How do I get my file?</summary><p class="muted">After checkout, download it from your Whop purchase. Bundles come as a ZIP file.</p></details>
+<details><summary>Is it a subscription?</summary><p class="muted">No. Every wallpaper and bundle here is a one-time purchase.</p></details>
 </div>
 <h2>More Wallpapers</h2>
 <p class="muted" style="margin-bottom:14px">See the full collection in our Whop store.</p>
 <a class="btn" href="https://whop.com/wallpaper-labs" target="_blank" rel="noopener">Visit Store</a>
 </main>
 <footer>&copy; 2026 WallpaperLabs. Secure checkout on Whop. Prices in USD.</footer>
+<div class="dock" id="dock"><span>Bundles from $9.99</span><a class="btn" href="#bundles">View</a></div>
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title">
 <div class="detail-bg"></div><button class="close" type="button" aria-label="Close">&times;</button>
 <div class="detail-box"><img class="detail-img" id="d-img" alt=""><div class="detail-text"><h3 id="d-title"></h3><div class="price" id="d-price"></div><p class="detail-desc" id="d-desc"></p><a class="btn detail-buy" id="d-buy" target="_blank" rel="noopener">BUY</a></div></div></div>
@@ -190,7 +227,7 @@ var DESC={
 };
 var box=document.getElementById('detail'),img=document.getElementById('d-img'),src=null,busy=false;
 var bg=box.querySelector('.detail-bg'),text=box.querySelector('.detail-text'),x=box.querySelector('.close');
-var rest=document.querySelectorAll('header,main,footer');
+var rest=document.querySelectorAll('header,main,footer,.dock');
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(id){return document.getElementById(id)}
 function fly(from,to,r1,r2,done){
@@ -256,6 +293,17 @@ btn.addEventListener('click',function(){
   var t=root.dataset.theme==='dark'?'light':'dark';set(t);
   try{localStorage.setItem('wl-theme',t)}catch(e){}
 });
+})();
+</script>
+<script>
+(function(){
+if(!window.IntersectionObserver)return;
+var dock=document.getElementById('dock'),seen=new Map(),els=['.hero','.scroller','footer'].map(function(q){return document.querySelector(q)});
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){seen.set(e.target,e.isIntersecting)});
+  dock.classList.toggle('show',!els.some(function(x){return seen.get(x)}));
+});
+els.forEach(function(x){io.observe(x)});
 })();
 </script>
 </body></html>
